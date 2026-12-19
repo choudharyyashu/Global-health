@@ -1,0 +1,805 @@
+Delivered-To: lightlabcreation@gmail.com
+Received: by 2002:a0c:fec8:0:b0:921:dcc0:cc04 with SMTP id z8csp6947538qvs;
+        Tue, 8 Dec 2026 23:54:33 -0800 (PST)
+X-Received: by 2002:a05:6a00:2ea7:b0:8dd:856:c8a5 with SMTP id d2e1a72fcca58-8e4fa80be99mr2212817b3a.47.1796802872743;
+        Tue, 08 Dec 2026 23:54:32 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1796802872; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=O18yXYsKBETyB4evfZPAQwxZzP60P6RWzBuYP0+u3kFH8cvK4CpCksmOMS87rIVCH5
+         VlV2Mjfnh0gc3eesYuSLZfzeUuC/hd+O7eAwJqc+NyPLqqTgQRTgZf2dOHN288wU57VW
+         mLkvTgfOTKBOKloe8N6nd2dgs9ICV75F7uce3uV8aMAalbQp8yidOWMpL/Bpib6xqPSg
+         wEzHxj7j+cs+1YTF0vs3fnZ9fMVlCxG+HgV1RyLyvNHx9mSd7CRNBlux6T7+kCYVwFBx
+         wUo0qJLMKMztAoifTBj+dJCQyoDs4xsEbkmwEE2dMqxC0lzhEEKJ/43V2LQ3oW9HORAC
+         OQng==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:request-id:client-request-id:msip_labels
+         :content-language:accept-language:message-id:date:thread-index
+         :thread-topic:subject:to:from:dkim-signature;
+        bh=GU83DEZhW4sAl3MTi9jO9a4Cbx/PonfwhoCFfqsG6dg=;
+        fh=4o+BxMfjw9TFRccAt3baoCd849r1naA/u2oFsSnLBzQ=;
+        b=YqqUH6Cra+plX4K30KxY2dal+Rcv2/7q4NOeUnVpDU4TecThSup7i1HA/r4OnTRbX8
+         S/dinGhbVUDG3Oug2eAmld1bN6eahvDvP48P4po7cW18EFwAMyCSJ1F8mriV8V4U7dPG
+         rH8qfp0ZlDdlK7uDiayaDnojeHSNtvqjW7LVpLUBTyCLIMC0SCPPWPjOP5ARtDvFK7LE
+         7qxCuZ28WjmFVT4boUjfhDygbxNS/AfguwGl5a+7F3bwUr1yZp3UTCcJXxA2N49Mb+sP
+         xvpK8vvRRtx0z3lZQ5D7kM7UjbLvwKgDwX08M2YYZpgTjZvJ4a9Wq1RFZuyq6NKIHSiF
+         p9rg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@hotmail.com header.s=selector1 header.b=UkXOuMsg;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of drpratap10@hotmail.com designates 2a01:111:f403:d207::1 as permitted sender) smtp.mailfrom=drpratap10@hotmail.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=hotmail.com
+Return-Path: <drpratap10@hotmail.com>
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazolkn190110001.outbound.protection.outlook.com. [2a01:111:f403:d207::1])
+        by mx.google.com with ESMTPS id d2e1a72fcca58-8e5003a32d7si3861828b3a.169.2026.12.08.23.54.32
+        for <lightlabcreation@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:54:32 -0800 (PST)
+Received-SPF: pass (google.com: domain of drpratap10@hotmail.com designates 2a01:111:f403:d207::1 as permitted sender) client-ip=2a01:111:f403:d207::1;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@hotmail.com header.s=selector1 header.b=UkXOuMsg;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of drpratap10@hotmail.com designates 2a01:111:f403:d207::1 as permitted sender) smtp.mailfrom=drpratap10@hotmail.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=hotmail.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=A1bLL7Rw9nBochFkyq0DAsoglB2XEHFvu6PmV9d66oFpXbGwUsISArWzaGDTXZRvh8Je4ZgiyllAiDdmKDgMqAHkWv8FGxQscCSjDyl3F8oDSv5D56+xL5dNHAz3mdd4NhY/XUl3bTvdbpfTLjCfHXJEi6MArKSfvTAhOo80wLXrfnTW/UF2FRxwrCetJ9IdMWuKEbEp8I9Y/ugbcbqzyeia/+ZAO/vxuZm4/jENStX2SahkXmW1fe+x24ZCiCvUFafqOd9lUmJs+0SdrwAXrUOggxUTFPHfJc4KcMmQC31XzaM6nloct7fMCRAcu2o9G1TUxLkDihM+wBgVVvZIyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GU83DEZhW4sAl3MTi9jO9a4Cbx/PonfwhoCFfqsG6dg=;
+ b=PtSpRmyE08d/WWDLB00cEePhZuGhldDBZDPe9VV4/gfx8dC4bhorHMv9AGzVG4UglT/dQ0key4rMZbnpu6smjKTOu69N56KF6UI9h4LO/YYG1E+r2+hc6R6yvChy/vIu6sr7LR3brShgPfqpTvesbP3BqkcMJ9+lVtcVg2Z9JyXs6Aa6KpIN18j8ryHKmdroToXFzVxEVMHkw/IXRePMVpxhFCpGR3y6ULJ+duAzdtmnw5jV0MsEk8310SHYUDEDRRPpfdd1T/K9ZTXqgNbhS8U494+XJXHmVnNNn65bmJGZgroUkQydc2RzHRamjNKOuDQWgKIoZu/YD3viAocAmQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GU83DEZhW4sAl3MTi9jO9a4Cbx/PonfwhoCFfqsG6dg=;
+ b=UkXOuMsg5YfsedYSSvkf97UGtNYtizi9KUItzKwl9Bjftuh3MJz/l/9khS0LmEN8K4BgyIpVIb+c1mAX24xgKt3G7M6K44P+R4TXSg6XPIxWx/5CB6QObphKCi16dcQaHj5bDoZjSs72zFGbb+3GxPu4GSGUm9Q6I36Dhh50YqgdkFtWCymhNpiOgAeruokdTMM/18NFmujFZtG6oS/3To8ZDBFbuqZsMni4MNm3MNpQVGxG4P7MjoyQ/9npYhFmhucuJpGOi654Wf60LSuHzz5HbfwOrUw2Q76qQVAy9Udk0zRzevfFEi8HX1hcKorp4B0OhmbQVIuTT8A7WeFm/w==
+Received: from DB8PR09MB3211.eurprd09.prod.outlook.com (2603:10a6:10:3d::12)
+ by GV1PR09MB7363.eurprd09.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 07:54:30 +0000
+Received: from DB8PR09MB3211.eurprd09.prod.outlook.com
+ ([fe80::d67:2f0b:9842:af9d]) by DB8PR09MB3211.eurprd09.prod.outlook.com
+ ([fe80::d67:2f0b:9842:af9d%6]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 07:54:30 +0000
+From: pratap bordawekar <drpratap10@hotmail.com>
+To: "lightlabcreation@gmail.com lalit nalini" <lightlabcreation@gmail.com>
+Subject: hero page design 
+Thread-Topic: hero page design 
+Thread-Index: AQHdh7KC8qrBlr5gOkSLXOWYoima8w==
+Date: Wed, 9 Dec 2026 07:54:30 +0000
+Message-ID:
+ <DB8PR09MB32115012A0FF3AF0824BE6BCDE552@DB8PR09MB3211.eurprd09.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-traffictypediagnostic: DB8PR09MB3211:EE_|GV1PR09MB7363:EE_
+x-ms-publictraffictype: Email
+client-request-id: 378148a4-f7aa-4728-a17b-8fd71be7c526
+request-id: 90e35cff-578d-4d73-6464-08df55c9a7d2
+x-ms-office365-filtering-correlation-id: 90e35cff-578d-4d73-6464-08df55c9a7d2
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|25031999004|15030799006|15080799012|41001999006|19110799012|37011999003|25010399006|31061999003|8060799015|8062599012|55001999006|24021099003|51005399006|3412199025|440099028|102099032|40105399003|30101999006;
+x-microsoft-antispam-message-info:
+ =?Windows-1252?Q?CSUVP/ECwFd/V7JL7RRyhhVuIuUbbaBujKlgyeAhgrK3eNXRCQXoFDX8?=
+ =?Windows-1252?Q?3+i7xxL3o+OUDgsN0vuGps/+lH/OEUsAbFmI46tDwq5AwoAAT/4zNdsQ?=
+ =?Windows-1252?Q?tO3GjQV3jvgFQCgUI3gdDjdti8ravQt2pDoccBPSM2lhC/TDYq2tD2Z3?=
+ =?Windows-1252?Q?qNHxRd+HTKl08Czr8n6tprblFtxlY5q6evNn00PvaH8W3xYO18LxA1ig?=
+ =?Windows-1252?Q?WWKydTaRZZvNn2ztpDxxn2w2EsypzxOE+lnZlfpuV/v7l8WYep80hh55?=
+ =?Windows-1252?Q?8HuGQEHDXdqxWALjg47X1yikQqV3ChXvgq5CcbKu6VDesbsMsfIFZ1EO?=
+ =?Windows-1252?Q?FdDfohc7wy/KAifP8uZkWuFj3+Fabd01ZUHUfcwU5ewN7izT0qD4/AiP?=
+ =?Windows-1252?Q?c+bh8jDsJ2vighfv9nqfqVMpctd+kqq8S0tJzPB8KzLfevfUFZeAGZtj?=
+ =?Windows-1252?Q?2kPUdFPQl50xteeTAnRryrXz+WH8xYzCXHQMShtGoaEa+6vlKRmOL58q?=
+ =?Windows-1252?Q?JC9DdqcfX8XANL8pwRz64VDdR2DNb7Aii8ncFb9Phb2LIDrfjn3GwC2G?=
+ =?Windows-1252?Q?IX5H/McJ8Tl+ymXuLuzqW5mhSXH9vToZSMictuuupPt3d5d+15bYXxZy?=
+ =?Windows-1252?Q?DPUdhbXmIRLNlDl79IVfLy3nztYxiiHYz5Fb+PF5KfpqCUM079Z1HupK?=
+ =?Windows-1252?Q?yGDMcfVdn/E+eydXCaZMpKBiq4RAtrWkjx9smvc9QOOnY3pXV2sZmyEa?=
+ =?Windows-1252?Q?ieUJJP1YXQ/dPbSvd+zRob+MdmR8mzyKfI9/uM55WFy01riQDsS+vTN3?=
+ =?Windows-1252?Q?A7RzWuPOYZHQ1r2KgthjlyJrhYJ7uqXTARE5Sr4Mx8p5FWa1p5fTOJDR?=
+ =?Windows-1252?Q?aEnDbyLlhqiLGbMc573Ox9AiZy3ClUWtsBdAL2cQlcgDmZePm/K0+VoR?=
+ =?Windows-1252?Q?Volkr6R3X2OvS3t7PbDLysqQ7lRuk6tIVqGpqREKcMUzKDtqFJYDaW0n?=
+ =?Windows-1252?Q?sdBlFpg15fkluHZoGCk8lPihYv1ZumBPyq7S8PE4ZVPAhJhk02zIL6db?=
+ =?Windows-1252?Q?GxqRbgMYoSj8DOVX0i4wiOR/jqUDiFmwG7AWaGNnCHdcJjzvzCO0ucEr?=
+ =?Windows-1252?Q?wJNVF1lZDzSFtTFGv9na4YXRX3qf5fll73o73qlSHKvo7r8cq8d5u2Jd?=
+ =?Windows-1252?Q?gbWxH4h6bdbzmgC9aBlNiFd75743lMgy?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?Zsjzq0iiz173VcNNBMdNMaN+wNcA4IvTwI8vExQgnmkdH6Sb8wFBdih6?=
+ =?Windows-1252?Q?LMKBHNhWNYH81iYgEbTrojGntLaPlTtPHkOWhgwni6cMXm2nEWk4C8g5?=
+ =?Windows-1252?Q?g8pvK7EC6TP4q6Hf/1zJ4BOLdNUMKS8QhWa3zgUzwNX69i3aJM8FBovI?=
+ =?Windows-1252?Q?yoazmIrgYWh//pft/XhpgyJjrHbXpds/YId0acmkMGxXbT5LIKFF8C37?=
+ =?Windows-1252?Q?LQhFKWB1xFYCJBK9vve8rcn9rnQIauJHXzL7JSR9n6xXKxYGLyPrI000?=
+ =?Windows-1252?Q?j7mnP4wdAgXCvcV8S7wbYGd03BeOiUbcjrDJ4dWJdQs2XgI44akQNJ7r?=
+ =?Windows-1252?Q?cDqXQfWx4LtYoed0wOYbMbTmqj5jx/zYZBsAGM1Ee+OlcB/Ux3vHA648?=
+ =?Windows-1252?Q?b41UYDkSmxA7xD7sE/110IHfCuO1psIXonw+bF8VF8KxlNZVmA4u4cnM?=
+ =?Windows-1252?Q?X+8jWPh4sdnw/GmFF9BxzU1Ur8Mv6HzVzD6hqtTDq2jlKKBxU0VSjuhV?=
+ =?Windows-1252?Q?2fLjk7GxOXgoGj3TtfVnD6ofJfCl9e9P/+U5FrOUojDsschn5QjGG/x2?=
+ =?Windows-1252?Q?eJ+uECkijazxxtek8ETc9bdLD3J0Hn0Y1qUYm6vlv8xxq83ZwOQzzT1S?=
+ =?Windows-1252?Q?Ij6R7era+2p3F/GZ0cx7J+EJxQHc7kUMbToy/m3z0euoAg/JfHB5dhlR?=
+ =?Windows-1252?Q?0iFAXQd+9oSeHpnR71p73jkZrVChRhid6CGMlr4fuEOyB8mlLa/w0SWD?=
+ =?Windows-1252?Q?ykgJQR4a2Qd9i+JwUuZFh956ozpbo0Fw5xVul/reTDX6yGjahhWaGJLT?=
+ =?Windows-1252?Q?7U1ylmaPUeA4Jj65JpEjTGR5TEhcuEBuSJkVnUkwTnqxkfaLcAX5Fm9M?=
+ =?Windows-1252?Q?k9TzepI64s4Z5e+ud/8C4JHiQktwNoBA+lRcqAq7uVQB+zCY91HaOxOx?=
+ =?Windows-1252?Q?sJ0ArnE4NB4CpG0/eHh7KgL5jIB03u0o0j6gG8HbYuNY6ZMrSGyDhcQe?=
+ =?Windows-1252?Q?4HHd/RRDm6rNgoS2JsZxHN4yski35eBpYqXYqRwCLzMpLvqfxoMFlt3r?=
+ =?Windows-1252?Q?oKANbCMqe1P4jWuV7BVaWqSjNBZZ9iR7WfoXiHlbCUzit5SSmb5cLtSt?=
+ =?Windows-1252?Q?Z0r97tVp00+dqPtClG0+QVIjWA5yZ9TGehMiH53d/gmMBXO+lVe8O5YI?=
+ =?Windows-1252?Q?vWeYSn2DFcsniKpR43MGsw6V82QvdK01UjOKS4Cw6uS3rLlQw75pA6NO?=
+ =?Windows-1252?Q?r9PGuMlo0Uolrlhyf1RX9JiQ81DuYzXRG2gywsgOwC9+8IKRZ82k4j5F?=
+ =?Windows-1252?Q?tVhL56HuYtMQlrxQpH+cf6LRollUfHmuOaxzaoVfJpogZfBYrPmodRbV?=
+ =?Windows-1252?Q?CLsEqKjBYRmIyVcz7wgxyDnS8NFQSXMJaAtWewsbYPIA/RpcVpVQ1Ila?=
+ =?Windows-1252?Q?BglTDPK6D9Mr2L6g7yln8vtmvDVkBhWioGcFBMOHihHEEKvbllWjpTZ4?=
+ =?Windows-1252?Q?Xq20fXaO7XErba9BrcBQW6GJzGhLywFgMUEGIGqBKbaLfnoJbeAQwEJL?=
+ =?Windows-1252?Q?NADMPZ8mANOKFNPz?=
+Content-Type: multipart/alternative;
+	boundary="_000_DB8PR09MB32115012A0FF3AF0824BE6BCDE552DB8PR09MB3211eurp_"
+MIME-Version: 1.0
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-e4bba.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DB8PR09MB3211.eurprd09.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90e35cff-578d-4d73-6464-08df55c9a7d2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 07:54:30.1619
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR09MB7363
+
+--_000_DB8PR09MB32115012A0FF3AF0824BE6BCDE552DB8PR09MB3211eurp_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+Health2App=99 =97 Universal Brand & Medical Content Template
+Version 1.0 | Standard for all websites, micro-apps, digital books and heal=
+th cards
+This will be our common editorial identity across the entire Health2App eco=
+system.
+1. Master visual template
+Health2App=99
+One Health Concern. One App.
+Human-led. Science-based. AI-assisted.
+Human Intelligence
+Human thought, reasoning and judgement
+Medical Wisdom
+Knowledge gained through clinical practice
+38 Years of Clinical Experience
+Lessons learned from caring for patients
+Latest Medical Research
+Scientific evidence and medical guidelines
+Artificial Intelligence
+Search, editing, translation and presentation
+Five strengths. One purpose. Your health.
+AI assists our work. Human judgement and medical wisdom guide it.
+Dr. Pratap Madhukar
+Founder & Chief Medical Editor
+2. Compact template for every micro-app
+The following example uses the PCOS app. The developer changes only the app=
+ name and description.
+A Health2App=99 Publication
+My PCOS Companion
+Know your body. Manage your symptoms. Make informed health decisions.
+Human Intelligence + Medical Wisdom + 38 Years of Experience + Latest Resea=
+rch + AI Assistance
+Human-led. Science-based. AI-assisted.
+Explore My HealthFounded by Dr. Pratap Madhukar
+3. Permanent footer for every health card
+Health2App=99
+Human-led. Science-based. AI-assisted.
+Medical content developed under the editorial guidance of Dr. Pratap Madhuk=
+ar.
+For health education. Not a substitute for medical consultation, diagnosis =
+or treatment.
+Medical review: [Date]Content version: [Version]
+4. Our editorial philosophy
+This should appear on the About Us page and in the opening pages of every b=
+ook.
+The Human Mind Behind Health2App
+The human brain thinks.
+Medical knowledge guides.
+Clinical experience adds wisdom.
+Scientific research provides evidence.
+Artificial intelligence assists.
+The patient benefits.
+5. Instructions for the developer
+Component
+Standard requirement
+Parent brand
+Health2App=99
+Website
+Health2App.com
+Tagline
+One Health Concern. One App.
+Editorial signature
+Human-led. Science-based. AI-assisted.
+Primary colour
+Deep medical green #164E3B
+Background
+Soft green #EDF5F1
+Secondary background
+White
+English font
+Inter
+Hindi and Marathi font
+Noto Sans Devanagari
+Icons
+Five uniform outline icons
+Layout
+Mobile-first, clean and uncluttered
+Medical editor
+Dr. Pratap Madhukar
+Languages
+English, Hindi, Marathi
+Content tracking
+Permanent ID, version, review date
+AI disclosure
+Mandatory
+Medical disclaimer
+Mandatory
+6. Where to implement
+Developer implementation checklist
+0 of 10 completed
+Main Health2App website homepage
+Every micro-app opening screen
+Google Play Store and Apple App Store descriptions
+Every digital book opening page
+Every printed book opening page
+Every medical information card footer
+About Us page
+Social media promotional material
+Downloadable patient education PDFs
+Medical content review dashboard
+Copy developer checklist
+7. Non-negotiable medical publishing rules
+
+  *
+AI assists with research discovery, organisation, editing, translation and =
+formatting.
+  *
+AI-generated references must be independently verified.
+  *
+Medical content must receive human clinical approval before publication.
+  *
+Research findings must be distinguished from established medical recommenda=
+tions.
+  *
+Emergency warnings must work independently of live AI services.
+  *
+No content may be labelled medically reviewed before actual approval.
+
+The green colour scheme, typography and placement are my proposed design ch=
+oices. The developer can implement them as reusable components rather than =
+creating separate designs for every micro-app.
+One brand. One medical philosophy. One editorial standard. Hundreds of heal=
+th solutions.
+
+
+--_000_DB8PR09MB32115012A0FF3AF0824BE6BCDE552DB8PR09MB3211eurp_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>Health2App=99 =97 Universal Brand &amp; Medical Content Template</b></di=
+v>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>Version 1.0 | Standard for all websites, micro-apps, digital books and h=
+ealth cards</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+This will be our common editorial identity across the entire Health2App eco=
+system.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>1. Master visual template</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>Health2App=99</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+One Health Concern. One App.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>Human-led. Science-based. AI-assisted.</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>Human Intelligence</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Human thought, reasoning and judgement</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>Medical Wisdom</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Knowledge gained through clinical practice</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>38 Years of Clinical Experience</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Lessons learned from caring for patients</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>Latest Medical Research</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Scientific evidence and medical guidelines</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>Artificial Intelligence</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Search, editing, translation and presentation</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>Five strengths. One purpose. Your health.</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<i>AI assists our work. Human judgement and medical wisdom guide it.</i></d=
+iv>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>Dr. Pratap Madhukar</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Founder &amp; Chief Medical Editor</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>2. Compact template for every micro-app</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+The following example uses the PCOS app. The developer changes only the app=
+ name and description.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+A Health2App=99 Publication</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>My PCOS Companion</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+Know your body. Manage your symptoms. Make informed health decisions.</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+Human Intelligence + Medical Wisdom + 38 Years of Experience + Latest Resea=
+rch + AI Assistance</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>Human-led. Science-based. AI-assisted.</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Explore My HealthFounded by Dr. Pratap Madhukar</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>3. Permanent footer for every health card</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>Health2App=99</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Human-led. Science-based. AI-assisted.</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+Medical content developed under the editorial guidance of Dr. Pratap Madhuk=
+ar.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+For health education. Not a substitute for medical consultation, diagnosis =
+or treatment.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Medical review: [Date]Content version: [Version]</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>4. Our editorial philosophy</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+This should appear on the About Us page and in the opening pages of every b=
+ook.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>The Human Mind Behind Health2App</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+The human brain thinks.</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+Medical knowledge guides.</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+Clinical experience adds wisdom.</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+Scientific research provides evidence.</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+Artificial intelligence assists.</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>The patient benefits.</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>5. Instructions for the developer</b></div>
+<table>
+<tbody>
+<tr>
+<th>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Component</div>
+</th>
+<th>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Standard requirement</div>
+</th>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Parent brand</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Health2App=99</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Website</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Health2App.com</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Tagline</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+One Health Concern. One App.</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Editorial signature</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Human-led. Science-based. AI-assisted.</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Primary colour</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Deep medical green <code>#164E3B</code></div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Background</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Soft green <code>#EDF5F1</code></div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Secondary background</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+White</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+English font</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Inter</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Hindi and Marathi font</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Noto Sans Devanagari</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Icons</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Five uniform outline icons</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Layout</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Mobile-first, clean and uncluttered</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Medical editor</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Dr. Pratap Madhukar</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Languages</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+English, Hindi, Marathi</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Content tracking</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Permanent ID, version, review date</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+AI disclosure</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Mandatory</div>
+</td>
+</tr>
+<tr>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Medical disclaimer</div>
+</td>
+<td>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"skipPr=
+oofing">
+Mandatory</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>6. Where to implement</b></div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>Developer implementation checklist</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+0 of 10 completed</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Main Health2App website homepage</di=
+v>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Every micro-app opening screen</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Google Play Store and Apple App Stor=
+e descriptions</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Every digital book opening page</div=
+>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Every printed book opening page</div=
+>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Every medical information card foote=
+r</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">About Us page</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Social media promotional material</d=
+iv>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Downloadable patient education PDFs<=
+/div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<input type=3D"checkbox" disabled=3D"">Medical content review dashboard</di=
+v>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Copy developer checklist</div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>7. Non-negotiable medical publishing rules</b></div>
+<ul>
+<li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt; =
+color: rgb(0, 0, 0);">
+<div style=3D"margin-top: 1em; margin-bottom: 1em;" class=3D"elementToProof=
+" role=3D"presentation">
+AI assists with research discovery, organisation, editing, translation and =
+formatting.</div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: rgb(0, 0, 0);">
+<div style=3D"margin-top: 1em; margin-bottom: 1em;" class=3D"elementToProof=
+" role=3D"presentation">
+AI-generated references must be independently verified.</div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: rgb(0, 0, 0);">
+<div style=3D"margin-top: 1em; margin-bottom: 1em;" class=3D"elementToProof=
+" role=3D"presentation">
+Medical content must receive human clinical approval before publication.</d=
+iv>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: rgb(0, 0, 0);">
+<div style=3D"margin-top: 1em; margin-bottom: 1em;" class=3D"elementToProof=
+" role=3D"presentation">
+Research findings must be distinguished from established medical recommenda=
+tions.</div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: rgb(0, 0, 0);">
+<div style=3D"margin-top: 1em; margin-bottom: 1em;" class=3D"elementToProof=
+" role=3D"presentation">
+Emergency warnings must work independently of live AI services.</div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: rgb(0, 0, 0);">
+<div style=3D"margin-top: 1em; margin-bottom: 1em;" class=3D"elementToProof=
+" role=3D"presentation">
+No content may be labelled medically reviewed before actual approval.</div>
+</li></ul>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+The green colour scheme, typography and placement are my proposed design ch=
+oices. The developer can implement them as reusable components rather than =
+creating separate designs for every micro-app.</div>
+<div style=3D"margin-top: 1em; margin-bottom: 1em; font-family: Calibri, He=
+lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);" class=3D"elemen=
+tToProof">
+<b>One brand. One medical philosophy. One editorial standard. Hundreds of h=
+ealth solutions.</b></div>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+</body>
+</html>
+
+--_000_DB8PR09MB32115012A0FF3AF0824BE6BCDE552DB8PR09MB3211eurp_--

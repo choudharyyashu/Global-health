@@ -1,0 +1,351 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { trackEvent } from './utils/analytics';
+import LandingPage from './components/landing/LandingPage';
+import DisclaimerModal from './components/DisclaimerModal';
+import AgeVerificationModal from './components/AgeVerificationModal';
+import LoginPage from './components/LoginPage';
+import RealLoginPage from './components/RealLoginPage';
+import UserDashboard from './components/UserDashboard';
+import CategoryChatPage from './components/CategoryChatPage';
+import WorkflowStepPage from './components/WorkflowStepPage';
+import PageShell from './components/PageShell';
+import PrivacyCentre from './components/PrivacyCentre';
+import { MedicalEditorPage, NotFoundPage, PoliciesIndex, PolicyPage } from './components/InfoPages';
+import { getPolicy } from './data/policies';
+import AdminLayout from './admin/components/AdminLayout';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { RealAuthProvider } from './context/RealAuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
+import { getSavedLandingThemeId, applyGlobalLandingTheme } from './config/landingThemes';
+
+function MainRouter() {
+  const { user } = useAuth();
+  const pageViewTrackedRef = useRef(false);
+  useEffect(() => {
+    if (pageViewTrackedRef.current) return;
+    pageViewTrackedRef.current = true;
+    trackEvent('page_view', import.meta.env);
+  }, []);
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [showAgeGate, setShowAgeGate] = useState(false);
+
+  const isUserAdmin = () => {
+    if (user) {
+      return user.role === 'admin';
+    }
+    try {
+      const saved = localStorage.getItem('globalhealth_auth');
+      return Boolean(saved && JSON.parse(saved).role === 'admin');
+    } catch {
+      return false;
+    }
+  };
+
+  const isUserAuthenticated = () => {
+    if (user) return true;
+    try {
+      return Boolean(localStorage.getItem('globalhealth_auth'));
+    } catch {
+      return false;
+    }
+  };
+
+  const [authNotice, setAuthNotice] = useState(() => {
+    if (window.location.hash.startsWith('#admin')) {
+      try {
+        const s = localStorage.getItem('globalhealth_auth');
+        if (!s || JSON.parse(s).role !== 'admin') {
+          return 'Admin access restricted. Please sign in with administrator credentials.';
+        }
+      } catch {
+        return 'Admin access restricted. Please sign in with administrator credentials.';
+      }
+    }
+    return '';
+  });
+
+  const [currentPath, setCurrentPath] = useState(() => {
+    if (window.location.hash.startsWith('#admin')) {
+      try {
+        const s = localStorage.getItem('globalhealth_auth');
+        if (s && JSON.parse(s).role === 'admin') return '/admin/dashboard';
+      } catch { /* fallback */ }
+      return '/login';
+    }
+    if (window.location.hash.startsWith('#user')) return '/user/dashboard';
+    if (window.location.hash.startsWith('#login')) return '/login';
+    return window.location.pathname || '/';
+  });
+
+  const [adminScreen, setAdminScreen] = useState(() => {
+    if (window.location.hash.startsWith('#admin/')) {
+      return window.location.hash.replace('#admin/', '');
+    }
+    return 'dashboard';
+  });
+
+  const [initialSymptom, setInitialSymptom] = useState('');
+  const [initialCategory, setInitialCategory] = useState(null);
+
+  useEffect(() => {
+    applyGlobalLandingTheme(getSavedLandingThemeId());
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    // On root page load or refresh, start at top (y=0) and clear any accidental anchor hash
+    if (window.location.pathname === '/' && (!window.location.hash || (!window.location.hash.startsWith('#admin') && !window.location.hash.startsWith('#user') && !window.location.hash.startsWith('#login')))) {
+      if (window.location.hash) {
+        try {
+          history.replaceState(null, '', '/');
+        } catch (e) { }
+      }
+      window.scrollTo(0, 0);
+    }
+    if (window.location.hash.startsWith('#admin') && !isUserAdmin()) {
+      window.history.replaceState({}, '', '/login');
+      setCurrentPath('/login');
+    }
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname;
+      const hash = window.location.hash;
+
+      if (path.startsWith('/admin') || hash.startsWith('#admin')) {
+        if (isUserAdmin()) {
+          setCurrentPath('/admin/dashboard');
+          const parts = (hash.startsWith('#admin/') ? hash : path).split('/');
+          if (parts[parts.length - 1] && parts[parts.length - 1] !== 'dashboard' && parts[parts.length - 1] !== 'admin') {
+            setAdminScreen(parts[parts.length - 1]);
+          }
+          setAuthNotice('');
+        } else {
+          setAuthNotice('Admin access restricted. Please sign in with administrator credentials.');
+          setCurrentPath('/login');
+          try {
+            window.history.replaceState({}, '', '/login');
+          } catch (e) { }
+        }
+      } else if (path.startsWith('/user') || hash.startsWith('#user')) {
+        setCurrentPath('/user/dashboard');
+      } else if (path.startsWith('/category/')) {
+        setCurrentPath(path);
+      } else if (path.startsWith('/login') || hash.startsWith('#login')) {
+        setCurrentPath('/login');
+      } else {
+        setAuthNotice('');
+        setCurrentPath(path || '/');
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
+  }, [user]);
+
+  const navigate = (path) => {
+    if (path === '/') {
+      try {
+        window.history.pushState({}, '', '/');
+      } catch (e) { }
+      setCurrentPath('/');
+      setInitialSymptom('');
+      setInitialCategory(null);
+      setAuthNotice('');
+      window.scrollTo(0, 0);
+    } else if (path.startsWith('/admin')) {
+      if (isUserAdmin()) {
+        try {
+          window.history.pushState({}, '', path);
+        } catch (e) { }
+        setCurrentPath('/admin/dashboard');
+        setAuthNotice('');
+        window.scrollTo(0, 0);
+      } else {
+        setAuthNotice('Admin access restricted. Please sign in with administrator credentials.');
+        try {
+          window.history.pushState({}, '', '/login');
+        } catch (e) { }
+        setCurrentPath('/login');
+        window.scrollTo(0, 0);
+      }
+    } else if (path.startsWith('/user')) {
+      if (isUserAuthenticated()) {
+        try {
+          window.history.pushState({}, '', path);
+        } catch (e) { }
+        setCurrentPath('/user/dashboard');
+        setAuthNotice('');
+        window.scrollTo(0, 0);
+      } else {
+        setAuthNotice('Please sign in to access your Patient Dashboard.');
+        try {
+          window.history.pushState({}, '', '/login');
+        } catch (e) { }
+        setCurrentPath('/login');
+        window.scrollTo(0, 0);
+      }
+    } else {
+      try {
+        window.history.pushState({}, '', path);
+      } catch (e) { }
+      setCurrentPath(path);
+      window.scrollTo(0, 0);
+    }
+  };
+
+  useEffect(() => {
+    const path = currentPath.replace(/\/+$/, '') || '/';
+    const name =
+      getPolicy(path)?.title ||
+      {
+        '/about-medical-editor': 'About the Medical Editor',
+        '/about': 'About the Medical Editor',
+        '/privacy-centre': 'My Privacy Centre',
+        '/policies': 'Policies',
+        '/login': 'Sign In',
+      }[path];
+    document.title = name ? `${name} | Health2App™` : 'Health2App™ – One Health Concern. One App.';
+  }, [currentPath]);
+
+  const handleSelectCategory = (category) => {
+    setInitialCategory(category);
+    navigate(`/category/${category?.id || 'symptoms'}`);
+  };
+
+  const cleanPath = currentPath.replace(/\/+$/, '') || '/';
+  const pageProps = {
+    onNavigate: navigate,
+    onOpenDisclaimer: () => setShowDisclaimer(true),
+    onOpenAgeGate: () => setShowAgeGate(true),
+  };
+  const modals = (
+    <>
+      <DisclaimerModal isOpen={showDisclaimer} onClose={() => setShowDisclaimer(false)} />
+      <AgeVerificationModal isOpenManual={showAgeGate} onCloseManual={() => setShowAgeGate(false)} />
+    </>
+  );
+
+  // Route: Separate Real Authentication Page (Coexists alongside protected demo /login)
+  // Developer test page: not part of the production build.
+  if (import.meta.env.DEV && (currentPath === '/real-login' || window.location.hash.startsWith('#real-login'))) {
+    return (
+      <RealAuthProvider>
+        <RealLoginPage onBackToLanding={() => navigate('/')} />
+      </RealAuthProvider>
+    );
+  }
+
+  // Route: Login Page
+  if (currentPath === '/login' || window.location.hash === '#login') {
+    return <LoginPage onNavigate={navigate} notice={authNotice} />;
+  }
+
+  // Route: Complete 6-Screen Admin Panel (Role Protected)
+  if (currentPath === '/admin/dashboard' || currentPath.startsWith('/admin') || window.location.hash.startsWith('#admin')) {
+    if (isUserAdmin()) {
+      return (
+        <AdminLayout
+          activeScreen={adminScreen}
+          setActiveScreen={(screen) => {
+            setAdminScreen(screen);
+            window.location.hash = `#admin/${screen}`;
+          }}
+          onExitToLanding={() => navigate('/')}
+        />
+      );
+    }
+    // Redirect unauthenticated or non-admin to login
+    return <LoginPage onNavigate={navigate} notice={authNotice || "Admin access restricted. Please sign in with administrator credentials."} />;
+  }
+
+  // Route: Dynamic Category Chat Page (/category/:id)
+  if (currentPath.startsWith('/category/')) {
+    const categoryId = currentPath.replace(/^\/category\//, '').split('/')[0];
+    return (
+      <>
+        <CategoryChatPage
+          categoryId={categoryId}
+          initialCategory={initialCategory}
+          onNavigate={navigate}
+          onOpenDisclaimer={() => setShowDisclaimer(true)}
+          onOpenAgeGate={() => setShowAgeGate(true)}
+        />
+        {modals}
+      </>
+    );
+  }
+
+  // Route: Workflow Step Feature Pages (/workflow/:stepId)
+  if (currentPath.startsWith('/workflow/')) {
+    const stepId = currentPath.replace(/^\/workflow\//, '').split('/')[0];
+    return (
+      <>
+        <WorkflowStepPage
+          stepId={stepId}
+          onNavigate={navigate}
+          onOpenDisclaimer={() => setShowDisclaimer(true)}
+          onOpenAgeGate={() => setShowAgeGate(true)}
+        />
+        {modals}
+      </>
+    );
+  }
+
+  // Route: User Dashboard (Auth Protected)
+  if (currentPath === '/user/dashboard' || window.location.hash.startsWith('#user')) {
+    if (isUserAuthenticated()) {
+      return (
+        <UserDashboard
+          onNavigate={navigate}
+          initialSymptom={initialSymptom}
+          initialCategory={initialCategory}
+        />
+      );
+    }
+    return <LoginPage onNavigate={navigate} notice={authNotice || 'Please sign in to access your Patient Dashboard.'} />;
+  }
+
+  // Homepage
+  if (cleanPath === '/') {
+    return (
+      <div className="min-h-screen w-full overflow-x-clip">
+        <LandingPage {...pageProps} onSelectCategory={handleSelectCategory} />
+        {modals}
+      </div>
+    );
+  }
+
+  // Information, privacy and policy pages
+  const isEditorPage = cleanPath === '/about-medical-editor' || cleanPath === '/about';
+  const policy = getPolicy(cleanPath);
+  let page = <NotFoundPage onNavigate={navigate} />;
+  if (isEditorPage) page = <MedicalEditorPage onNavigate={navigate} />;
+  else if (cleanPath === '/privacy-centre') page = <PrivacyCentre onNavigate={navigate} />;
+  else if (cleanPath === '/policies') page = <PoliciesIndex onNavigate={navigate} />;
+  else if (policy) page = <PolicyPage policy={policy} />;
+
+  return (
+    <>
+      <PageShell key={cleanPath} {...pageProps} activeNav={isEditorPage ? 'about-us' : ''}>{page}</PageShell>
+      {modals}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <MainRouter />
+        </AuthProvider>
+      </ThemeProvider>
+    </LanguageProvider>
+  );
+}

@@ -1,0 +1,242 @@
+/* Scoped styles strictly for the Health2App Landing Page (.landing-page-root) */
+
+.landing-page-root {
+  background-color: var(--landing-background, #FFF7F9);
+  color: var(--landing-text, #1E1B2E);
+  min-height: 100vh;
+}
+
+.landing-primary-text {
+  color: var(--landing-primary, #B5123B);
+}
+
+.landing-primary-bg {
+  background-color: var(--landing-primary, #B5123B);
+}
+
+.landing-cta-btn {
+  background: var(--landing-cta-gradient, linear-gradient(135deg, #C81542 0%, #9E0E32 100%));
+  box-shadow: 0 8px 22px -4px var(--landing-shadow-tint, rgba(181, 18, 59, 0.35));
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.landing-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 12px 26px -4px var(--landing-shadow-tint, rgba(181, 18, 59, 0.45));
+}
+
+.landing-cta-btn:active {
+  transform: translateY(0);
+}
+
+.landing-search-shell {
+  border: 1.5px solid var(--landing-border, #F5C4D0);
+  box-shadow: 0 8px 24px -8px var(--landing-shadow-tint, rgba(181, 18, 59, 0.16)),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.landing-search-shell:focus-within {
+  border-color: var(--landing-primary, #B5123B);
+  box-shadow: 0 0 0 3px var(--landing-secondary, #FCE8EE),
+    0 10px 26px -6px var(--landing-shadow-tint, rgba(181, 18, 59, 0.24));
+}
+
+.landing-search-shell input:focus,
+.landing-search-shell input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.landing-page-root a:focus-visible,
+.landing-page-root button:focus-visible,
+.landing-page-root select:focus-visible,
+.landing-page-root textarea:focus-visible {
+  outline: 2px solid var(--landing-primary, #B5123B);
+  outline-offset: 2px;
+}
+
+.landing-hero-surface {
+  background: var(--landing-hero-gradient, linear-gradient(135deg, #FFF5F7 0%, #FFE4EC 48%, #DCEEFB 100%));
+}
+
+.landing-feature-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.landing-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--landing-primary, #B5123B) !important;
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.12), 0 4px 12px -2px var(--landing-shadow-tint, rgba(181, 18, 59, 0.18));
+}
+
+.landing-nav-pill-active {
+  background: var(--landing-cta-gradient, linear-gradient(135deg, #C81542 0%, #9E0E32 100%));
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -2px var(--landing-shadow-tint, rgba(181, 18, 59, 0.32));
+}
+
+.landing-nav-pill-idle:hover {
+  color: var(--landing-primary, #B5123B);
+  background-color: var(--landing-secondary, #FCE8EE);
+}
+
+.landing-badge-soft {
+  background-color: var(--landing-badge-bg, #FADBE3);
+  color: var(--landing-badge-text, #B5123B);
+}
+
+.landing-focus-ring:focus-visible {
+  outline: 2px solid var(--landing-primary, #B5123B);
+  outline-offset: 2px;
+}
+
+/* Pulse line subtle animation in hero */
+@keyframes ecgDraw {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.55;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -180;
+    opacity: 0.55;
+  }
+}
+
+.landing-ecg-animate {
+  stroke-dasharray: 180;
+  animation: ecgDraw 5s linear infinite;
+}
+
+/* Scoped theme alignment for DemoVideoSection inside the landing video modal */
+.landing-video-modal section#resources {
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Scoped theme alignment for inline FloatingHealthChatbot inside CategoryChatPage */
+.landing-category-chat section#chat-assistant {
+  background: linear-gradient(180deg, var(--landing-background, #FFF7F9) 0%, #FFFFFF 100%) !important;
+  border-color: var(--landing-border, #F5C4D0) !important;
+}
+
+.landing-category-chat section#chat-assistant .bg-\[\#EBF5F0\] {
+  background-color: var(--landing-badge-bg, #FADBE3) !important;
+  border-color: var(--landing-border, #F5C4D0) !important;
+  color: var(--landing-primary, #B5123B) !important;
+}
+
+.landing-category-chat section#chat-assistant .text-\[\#059669\] {
+  color: var(--landing-primary, #B5123B) !important;
+}
+
+.landing-category-chat section#chat-assistant .bg-\[\#059669\] {
+  background: var(--landing-cta-gradient, linear-gradient(135deg, #C81542 0%, #9E0E32 100%)) !important;
+}
+
+.landing-category-chat section#chat-assistant .bg-\[\#0E281F\] {
+  background: linear-gradient(135deg, #1E1B2E 0%, var(--landing-primary-dark, #8B0D2C) 100%) !important;
+}
+
+.landing-category-chat section#chat-assistant .bg-\[\#EDF5F1\] {
+  background-color: var(--landing-secondary, #FCE8EE) !important;
+  border-color: var(--landing-border, #F5C4D0) !important;
+  color: var(--landing-primary, #B5123B) !important;
+}
+
+.landing-category-chat section#chat-assistant .text-emerald-200,
+.landing-category-chat section#chat-assistant .text-emerald-200\/80 {
+  color: var(--landing-badge-bg, #FADBE3) !important;
+}
+
+.landing-category-chat section#chat-assistant .bg-emerald-400\/20 {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.landing-category-chat section#chat-assistant .border-emerald-950\/15 {
+  border-color: var(--landing-border, #F5C4D0) !important;
+}
+
+/* Scoped theme alignment for all CategoryMicroApp widgets on /category/:id */
+.landing-microapp-scope .text-\[\#059669\] {
+  color: var(--landing-primary, #B5123B) !important;
+}
+
+.landing-microapp-scope .bg-\[\#059669\] {
+  background: var(--landing-cta-gradient, linear-gradient(135deg, #C81542 0%, #9E0E32 100%)) !important;
+  color: #FFFFFF !important;
+}
+
+.landing-microapp-scope .bg-\[\#F2F8F5\],
+.landing-microapp-scope .bg-\[\#F4F9F6\],
+.landing-microapp-scope .bg-\[\#EBF5F0\] {
+  background-color: var(--landing-background, #FFF7F9) !important;
+}
+
+.landing-microapp-scope .border-emerald-200,
+.landing-microapp-scope .border-emerald-200\/80,
+.landing-microapp-scope .border-emerald-200\/90,
+.landing-microapp-scope .border-emerald-100 {
+  border-color: var(--landing-border, #F5C4D0) !important;
+}
+
+.landing-microapp-scope .accent-\[\#059669\] {
+  accent-color: var(--landing-primary, #B5123B) !important;
+}
+
+.landing-video-modal .bg-\[\#059669\] {
+  background-color: var(--landing-primary, #B5123B) !important;
+}
+
+.landing-video-modal .hover\:bg-\[\#047857\]:hover {
+  background-color: var(--landing-primary-dark, #8B0D2C) !important;
+}
+
+.landing-video-modal .text-\[\#059669\] {
+  color: var(--landing-primary, #B5123B) !important;
+}
+
+.landing-video-modal .bg-\[\#EBF5F0\],
+.landing-video-modal .bg-\[\#F4F9F6\] {
+  background-color: var(--landing-secondary, #FCE8EE) !important;
+}
+
+.landing-video-modal .border-emerald-200,
+.landing-video-modal .border-emerald-200\/70 {
+  border-color: var(--landing-border, #F5C4D0) !important;
+}
+
+.landing-video-modal input[type="range"] {
+  accent-color: var(--landing-primary, #B5123B) !important;
+}
+
+/* Printing a saved summary: hide the app and print only the summary sheet. */
+@media print {
+  body:has(> .print-portal) > *:not(.print-portal),
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-portal {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-sheet,
+  .print-body {
+    display: block !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}

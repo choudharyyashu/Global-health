@@ -1,0 +1,470 @@
+Delivered-To: lightlabcreation@gmail.com
+Received: by 2002:a0c:fec8:0:b0:921:dcc0:cc04 with SMTP id z8csp6945398qvs;
+        Tue, 8 Dec 2026 23:51:20 -0800 (PST)
+X-Received: by 2002:a17:90b:50cf:b0:3b4:1336:4f6c with SMTP id 98e67ed59e1d1-3b86f175da1mr2087338a91.2.1796802680430;
+        Tue, 08 Dec 2026 23:51:20 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1796802680; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=fkAz3JIVnuP43f4Jrd8+5vecNwWGUof8/dg8n0rsw4Rz2Jq4RZI3eSM+pPyoXbW9kA
+         7UWAVxqDJhsWXnrGofg0Peq5JLW6abJGW+30xUo6rzoBnpnJyt6+sZXldgh7Cx1zjopw
+         iU704pxfw+Oc0ONFhjHZ4ylR5ie65YMWwFvEBhfNu99QTfaeLhs2udZo9iZS7vi8bokI
+         hz4pTixmKxW5kUt2e9JQFHEnjvEFPtZnjxjXmdzlYxHwTRM+H3EHvVHBni5idybHx6i+
+         OAmUjulNIzwbM0CKajcqi7KSW8HgN5m55/21NUsoR06D+SGDVsuJstmCaR7yYjFE7jMR
+         TTNg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:request-id:client-request-id:msip_labels
+         :content-language:accept-language:message-id:date:thread-index
+         :thread-topic:subject:to:from:dkim-signature;
+        bh=1vC+4+yoQWX1q1b9J8dhvhI24P71VNGh2pA+ZS9LP1E=;
+        fh=4o+BxMfjw9TFRccAt3baoCd849r1naA/u2oFsSnLBzQ=;
+        b=VCmB241/7kkkVfCr6LegjscCguB0oPsCq0WsbwAzeC9evXEA2mhbsHxftMrAIi2teA
+         cnrOF/D7nu4GEWoyfpONv3wtJuk3442SYvyzl1IhGAC6X5IXzCN6JrO4ko00/UNgSL0E
+         4U97Szv7q5aESxCSiF0Xf+BP9IZhGvB3R8bV4ZRD9TVXEIhsDV3QiUf4v8D028HbQYyu
+         WISVLpQSLCVD6Ufsq+9Pztsax9QgcIDCBhpNJHR3HA2U1+lIiNPJRcxkbfQlnaPNvZuf
+         ObNB6CDxaR29Z5+TyNDtoHTFEuo75j4XC6jFRZYj4L5ybLAfTcSBs4GBp2C4ccUh3OYS
+         uslA==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@hotmail.com header.s=selector1 header.b=p9xKOAom;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of drpratap10@hotmail.com designates 2a01:111:f403:d20a::3 as permitted sender) smtp.mailfrom=drpratap10@hotmail.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=hotmail.com
+Return-Path: <drpratap10@hotmail.com>
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazolkn190130003.outbound.protection.outlook.com. [2a01:111:f403:d20a::3])
+        by mx.google.com with ESMTPS id 98e67ed59e1d1-3b8844c8fd1si1198059a91.9.2026.12.08.23.51.20
+        for <lightlabcreation@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:51:20 -0800 (PST)
+Received-SPF: pass (google.com: domain of drpratap10@hotmail.com designates 2a01:111:f403:d20a::3 as permitted sender) client-ip=2a01:111:f403:d20a::3;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@hotmail.com header.s=selector1 header.b=p9xKOAom;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of drpratap10@hotmail.com designates 2a01:111:f403:d20a::3 as permitted sender) smtp.mailfrom=drpratap10@hotmail.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=hotmail.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jQVocPoQTzTFJWff4kKBy9LBL1iRnwv1AWcpZHyiN6A4IMN0+5iRcadS2lHQFXrwpS/esVHExeVzD320bzh7ax+xDZkBEr/Y70hth+DLuaGbKimmmI7L+QBefAY9Mf/iPQKz159iJ4gAo/CYNtqCXc8TxjpnIkt5XnpUiIVpcc8Aa8I7Z7th87A28km1OFt1ZuZFn6qRPg2jHnddecj0yWlXZ82AUKhSsfzh3L3KSU8CN07zmFPoNnWJxdphDe95IGq482u0eiiCzBjQVVF6Lde/E31BWh1lLtNOCvh0R5G021TW+uISPYvFVbAPAl2sQQK/QCvIB2e7xkKV+6MtoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1vC+4+yoQWX1q1b9J8dhvhI24P71VNGh2pA+ZS9LP1E=;
+ b=mxxG8QN8MExi7PHAk63CVAdvYCqGPJ/9nDmDUH4XMXffYeUxZwL5NPnFrdPsTu6jt6FRa2AJ/GtJPMxXWfYytw1cYME01JY4OKLfvuKzqZLF2Pk2JsBoTAbjoDwOL8FgdV3UN6lTW532t16q/y3jiNx5bw6KeYPt0Hi/hRGdbz+jfNRNFJ42sdpZeln0nZDs6hqt97HjdH8EJfMouroU1gcxneJ/zziPln3IAtFO0fcRE+aJHk0SroDe8wMoIdb2lbyTX50G7YGJRBELVSByNc3YG9NYllo4Ku1rM+Jdox5w0wtCdhxolEA7KVt3RX7VazTuerlpkRRy7fSBRXtk0w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1vC+4+yoQWX1q1b9J8dhvhI24P71VNGh2pA+ZS9LP1E=;
+ b=p9xKOAomOM8TO4Vk1UvERnxeUeUc1tDvXM9A8L3G67eE6U2J7PxJaWPiC50TcgHjljcw0SbXOxVTU03ziI3oEopksAdw3ceqwiNWQ2wwTHSTcJGeoMctFJ1AWcXnn4YmK+sIHlHQLNHiamMg2jj2DbJWPElORKVNAAMQi4+7qdIMDACQICF4LJIRMSF783ZG+7cU04S7sX7FlIFRObr7rRDd+NxuL7Mn2KLWDDzY0tD7yu4+/EMj9Zlr+S4iBS8xAzq5s06LgVOaGnyR87bjJDpFw0mqdLkbBfizTGdUvu1fqEmSKjCy5bLFIWnAVXsahoDyU9eNZtHjwa0ZbvfmZA==
+Received: from DB8PR09MB3211.eurprd09.prod.outlook.com (2603:10a6:10:3d::12)
+ by PA1PR09MB7407.eurprd09.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 07:51:14 +0000
+Received: from DB8PR09MB3211.eurprd09.prod.outlook.com
+ ([fe80::d67:2f0b:9842:af9d]) by DB8PR09MB3211.eurprd09.prod.outlook.com
+ ([fe80::d67:2f0b:9842:af9d%6]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 07:51:13 +0000
+From: pratap bordawekar <drpratap10@hotmail.com>
+To: "lightlabcreation@gmail.com lalit nalini" <lightlabcreation@gmail.com>
+Subject: emergency numbers for india 
+Thread-Topic: emergency numbers for india 
+Thread-Index: AQHdh7INK6r4lLoHGUaTHlR0H42qyw==
+Date: Wed, 9 Dec 2026 07:51:13 +0000
+Message-ID:
+ <DB8PR09MB3211B8C7F0501EDBCE650D6EDE552@DB8PR09MB3211.eurprd09.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-traffictypediagnostic: DB8PR09MB3211:EE_|PA1PR09MB7407:EE_
+x-ms-publictraffictype: Email
+client-request-id: b1e5e0f0-b705-4e5c-8720-49562f8577df
+request-id: 999e69f4-910d-49d4-aa58-08df55c932bd
+x-ms-office365-filtering-correlation-id: 999e69f4-910d-49d4-aa58-08df55c932bd
+x-ms-exchange-slblob-mailprops:
+ JdQcnb18bc5kILjoLX1VrFP8H7Ty518Wi4O/9aN8afS8QOY4+DZqhvfCGmHepVt2TXwZIDGhalRRR9gHcZ+HIiJqtW8SG91H31Qc2p/BGPn46MKc2wJ3JwFYc6aQnUYU5m4OlBaCWISN+uWwGoaAbOCORzxe2E37r6xMjcdVB6bDtKz6Cm16o9b/7+LJG7HYnB53Hzus/yQR73ZxBZyXxiT1DgN0FJLvKeKUS0Y+eDIv1oHosXjBtu0azKvTeI6+w0V5gGpZ8qYt6DMxIJzhstSGYBkVK3GpUOffp9acXx/Qpurf+MxqQtUElCcj+DLU4NUVdDxKRM2OzJbQ2Bs6LClk2qmydugqyPujVGUBWRTSOfq+iEKej/lYepQGptkVRaQ2kjGLJ8mGEx5g5avlg4NwGmMH7lfcw20jXtzpXsMzLmhT4GuOdymbTjOU3HvaBIpWJ84jvqWXlwJtmfYRqyL8ojtWGtltojADQzsYwp9TkKT/i9baWYPnl3HohT2/9Wxnl2F18wDiIMVmhttXhbIpljv8vjmRFWfqnDswm19hwQdNptwK2QWt9hHO7PY1ev7T+XPNmhHuUgrjUjxFJehg0Ss1i4Dhwv3u8khGew3HAp8UjHaIX10K+kHuoeYXuNbk7AaOs54=
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|41001999006|51005399006|55001999006|24021099003|25031999004|37011999003|15030799006|15080799012|31061999003|19110799012|8060799015|8062599012|25010399006|3412199025|440099028|102099032|40105399003|30101999006;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?r/M4was3D3BvFPbvPoGuXnsTrktwORVGQ2t1kcI5eDG5xL1Akqp15WIeQG?=
+ =?iso-8859-1?Q?DnA2zompRZWK3SxIBgU7GGUSvYT2o4+RAcwfFFSiP9dxfftyJeQ7kOrKou?=
+ =?iso-8859-1?Q?S00puNPfhwYuSnaC8ktHQiQ9EvlH2l7Ud/aYJUTO5MiFOlmaXKONAAiwqT?=
+ =?iso-8859-1?Q?kHpppZVXggnbynCT8aeahJIxOEAFQOn+4p6VxPUjI6eGkYTGFNCgha6dgd?=
+ =?iso-8859-1?Q?qdAO9zkHB0OGP1OZtp8af2R7M2JiZJTkgQavih+cipuN4Q/ObBbOsPeuVQ?=
+ =?iso-8859-1?Q?EnZGhXqX+lGRtHyWC+kbar36kz6yQe45L+29Th4EZthZrF1QyNgtbhQgrh?=
+ =?iso-8859-1?Q?b4Y3R4aMLC3PKJqKsE4xQ0reEIfSV4yv6efBuJC+xvyfdmlUYUzmMAAjfG?=
+ =?iso-8859-1?Q?LcS5Rc4MmUBExjDjdSebRLyWK7qJ0s/3STJmmfEeIthfm65+Tp3MnfQwlx?=
+ =?iso-8859-1?Q?kS6Lop+ZZb3sMZrEnbfJmYqDfDhs45btNNyeuzNWC6ti/VqoFMgwsnKCA1?=
+ =?iso-8859-1?Q?EopMtwou4qVe7QfJ2sEW6KCkRob/MHi6TPPQD6rn8oKbvMdJg5oVwJLZv8?=
+ =?iso-8859-1?Q?54YcPNcnBJUgOhmFXofgdSlcDu1DFQ5zydCAG09QECTg3xvrko0Sel1+Qu?=
+ =?iso-8859-1?Q?YNfRuTvjRQpW/MegyVRbu0ONH1g+xc5bXbBXWxx3pDx4qELbYQsfcerLux?=
+ =?iso-8859-1?Q?alf3gM9HXosBGtCdgBBqhyNixp/8kKvyK3XqshdK878rr9OlWmZsT3z2a6?=
+ =?iso-8859-1?Q?udgZnHSVxpB2W9gGNZOUsQChZOxrRXxGmjj8LkdRiF5zMB8f85nr8DpiK4?=
+ =?iso-8859-1?Q?aTYNiVeR18rFhwDdzDmnAATw0CmS2GokeV6SRJnfdheVLfG98aEDngQc20?=
+ =?iso-8859-1?Q?6FjgueDTljhGGthYk2iHz9MuIikhpOvXJKfBCmibY/CcmRQRuH4eAwb+/f?=
+ =?iso-8859-1?Q?bAyJ7j27itFxKI/VmL0uiQl+5t0VhXGKxuy2VnB9ibmEIybQvaPk0PU8i9?=
+ =?iso-8859-1?Q?ITCqazQmKJOQFDw0ihsoxng3yTX/x3yuVxXRJvoYQ/VygbPGy1GPX/4UV4?=
+ =?iso-8859-1?Q?NNe+ncer79UCB2eVfaB6dZ/FX3juEBvX2glgUvo9ADF05I/xoowoGok1Si?=
+ =?iso-8859-1?Q?9R4VgeJF36jNHU5kkbDRxet3tI0gkS9FyN0/6DaL1gsdzckm+I?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?uzLxzXvqYtLEd6PK93hXqdUPm96w9jESLFK4xNSu8n5EZljAD9dfvk0mLX?=
+ =?iso-8859-1?Q?eXFr6K4pbsksoOQz8sktE8gIlN4lEMeBcd8qs2UdRH708s3fwrxMtkJtoW?=
+ =?iso-8859-1?Q?TLLsJV4HrW+Wpczp2f/ZwlDPbnrWckWyCS+NH6xefB/erLd/aZ/rreZRJq?=
+ =?iso-8859-1?Q?H8oHlp+UAQPiXykeKkfAbUqrUOL1zneDbi0rqqE4aA9L105R50MbGB0oXJ?=
+ =?iso-8859-1?Q?8G7L7ASWVD/CydKCxaOG3dO0fn4Oz0fiqEYbmAZ9QfRbpWESgj6nAGDjZV?=
+ =?iso-8859-1?Q?88gQ3GNhogZBBzuejrMQhd7AaxWLPsynpTv4q0rPQizBBFmKYlAdsYzxW5?=
+ =?iso-8859-1?Q?XNlVB1L/wigaBvbyjm7Rgp6Yhtma8PZ774/mndj/tEjopa/8OY5yKhCnb2?=
+ =?iso-8859-1?Q?twBTMqxr1kB7HXP9rW5Q5C/+oslhxOHkzqXIAhCMktiR4rfV+EKUUXGGVL?=
+ =?iso-8859-1?Q?A/Mzig8DlOk4qxgXqhEim8Sh8WzT+qX1pIinNrtdGbq7BVJ/1EjSRSjYnA?=
+ =?iso-8859-1?Q?k5yfyScPr+uvAU8iJ1yW1NraPTWOayBKokTSDSRnxDdNJFR0ElihS7OuoP?=
+ =?iso-8859-1?Q?FR0/5u/0I3pD+DXV45ppulhMrtwqYXKCDV/i71TTCBoLoRkvHJSMNoC65S?=
+ =?iso-8859-1?Q?D++k5mIiZtg7a0wNuYlpZciZoIvtIi/gFch0Xoi28pQUwXWRsivsC1bZUv?=
+ =?iso-8859-1?Q?ft6A0vNqsbmfyrz0Xn/xM7YBnYdG9G31LGHNr/7jJIM7dY2L7RGKW5Lm5u?=
+ =?iso-8859-1?Q?RvOZM2iRcFYpTnseO9VYD2qDJi+3zI+h2eOGQpvH7aRphj4K6NpYIbmCBm?=
+ =?iso-8859-1?Q?Z7Df2tD6NKnNY/1ubK3tKFp7n+VFRUDUAABQoK67hJ4Uw8vUh3Kkti+xu0?=
+ =?iso-8859-1?Q?32qeBhxRglcRAoADWXqId3H8dfyPSt3H1FvZLRUvD+Sv9WDvY4IMLZ8xa8?=
+ =?iso-8859-1?Q?0RChD1UVjjEnZl9k8MbShwOs/gOgEIXbCNTcVbK49BoVPiqpapNpVza4Et?=
+ =?iso-8859-1?Q?p1pNCZhOQ0xLDtKryht32PEp9bTWBRP6R3g7sUhVtPejzdII9VTeCCaU4m?=
+ =?iso-8859-1?Q?Cza33a9jvBfAa6dD0bZiULtK+/nlILSGKljuk0uImmekG0BQ6bO5YRkli2?=
+ =?iso-8859-1?Q?lt2AcqAKJf/kY+5gjC1CoYv2KXDnvWHSle9pb4lbq7kzRWdhd2GhpG3NaB?=
+ =?iso-8859-1?Q?81M3VGd4naSKB7dlZ/2Li6SrmRcJYRwLa3In1fPaSXNpC/jDKWgcrtW1zE?=
+ =?iso-8859-1?Q?s+7qwkXlftM+WrX48+3/VdoJGCh1xfPs843tWBgrkVd1mVs6mPcktPkrVa?=
+ =?iso-8859-1?Q?n5snABbnXeCQr57Xb07PRpmY504eaOvpUQvcOpkYbBIyfpH3LmKq9LcwoP?=
+ =?iso-8859-1?Q?D3xMnaI8lEBYeSNisrtsKg+HKEw9gXmtD4SFQp0GOygP758prCNFTkluKq?=
+ =?iso-8859-1?Q?XjC4IuckqsbiTX83QMRQfpEvROERXHtDtJDSMWzQ78NrqNRah2cjgxD7De?=
+ =?iso-8859-1?Q?0wTbT2X3ZcWxIr199hIGks?=
+Content-Type: multipart/alternative;
+	boundary="_000_DB8PR09MB3211B8C7F0501EDBCE650D6EDE552DB8PR09MB3211eurp_"
+MIME-Version: 1.0
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-e4bba.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DB8PR09MB3211.eurprd09.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 999e69f4-910d-49d4-aa58-08df55c932bd
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 07:51:13.7790
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR09MB7407
+
+--_000_DB8PR09MB3211B8C7F0501EDBCE650D6EDE552DB8PR09MB3211eurp_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+In an Emergency
+
+Call first. Then use the action cards in Section 01.
+
+All-In-One Emergency (Police / Fire / Ambulance)
+
+112
+
+Ambulance
+
+108 (also 102 for basic ambulance)
+
+Police
+
+100
+
+Fire
+
+101
+
+National Poison Information Centre (AIIMS)
+
+1800-116-117
+
+Women's Helpline
+
+181
+
+Child Helpline
+
+1098
+
+Senior Citizen Helpline
+
+14567
+
+Mental Health Helpline (Tele-MANAS)
+
+14416 or 1800-891-4416
+
+Our own numbers
+
+Family doctor
+
+Nearest hospital with emergency
+
+Our home address & landmark
+
+Two family contacts
+
+
+--_000_DB8PR09MB3211B8C7F0501EDBCE650D6EDE552DB8PR09MB3211eurp_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+1">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<p style=3D"line-height: 1.38; margin: 0cm 0cm 2pt;" class=3D"elementToProo=
+f"><span style=3D"font-family: Georgia, serif; font-size: 18pt; color: rgb(=
+179, 38, 30); line-height: 115%;"><b>In an Emergency</b></span></p>
+<p style=3D"line-height: 1.38; margin: 0cm 0cm 4pt;" class=3D"elementToProo=
+f"><span style=3D"font-family: Georgia, serif; font-size: 10pt; color: rgb(=
+107, 114, 128);"><i>Call first. Then use the action cards in Section 01.</i=
+></span></p>
+<div style=3D"padding: 0cm 0cm 1pt; border-bottom: 1.5pt solid rgb(184, 145=
+, 42);" class=3D"elementToProof">
+</div>
+<table style=3D"border-width: medium; border-style: none; border-color: cur=
+rentcolor; width: 324pt; border-collapse: collapse; border-spacing: 0px; bo=
+x-sizing: border-box;" cellspacing=3D"0" cellpadding=3D"0" border=3D"1">
+<tbody>
+<tr>
+<td style=3D"border-width: 1pt medium; border-style: solid none; border-col=
+or: rgb(201, 211, 221) currentcolor; background-color: rgb(251, 234, 232); =
+padding: 3pt 5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(179, 38, 30); line-height: 115%=
+;"><b>All-In-One Emergency (Police / Fire / Ambulance)</b></span></p>
+</td>
+<td style=3D"border-width: 1pt medium; border-style: solid none; border-col=
+or: rgb(201, 211, 221) currentcolor; background-color: rgb(251, 234, 232); =
+padding: 3pt 5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 13pt; color: rgb(179, 38, 30); line-height: 115%;=
+"><b>112</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">Ambulance</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>108 (also 102 for basic ambulanc=
+e)</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">Police</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>100</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">Fire</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>101</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">National Poison Information Centre (AIIMS)</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>1800-116-117</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">Women's Helpline</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>181</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">Child Helpline</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>1098</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">Senior Citizen Helpline</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>14567</b></span></p>
+</td>
+</tr>
+<tr>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 210pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 9.5pt; color: rgb(34, 34, 34); line-height: 115%;=
+">Mental Health Helpline (Tele-MANAS)</span></p>
+</td>
+<td style=3D"border-width: medium medium 1pt; border-style: none none solid=
+; border-color: currentcolor currentcolor rgb(201, 211, 221); padding: 3pt =
+5pt; width: 114pt;">
+<p style=3D"text-align: right; line-height: 1.38; margin: 0cm; font-family:=
+ Georgia, serif; font-size: 10pt;" class=3D"skipProofing">
+<span style=3D"color: rgb(31, 58, 95);"><b>14416 or 1800-891-4416</b></span=
+></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p style=3D"line-height: 1.38; margin: 6pt 0cm 4pt;" class=3D"elementToProo=
+f"><span style=3D"font-family: Georgia, serif; font-size: 11pt; color: rgb(=
+31, 58, 95); line-height: 115%;"><b>Our own numbers</b></span></p>
+<table style=3D"border-width: medium; border-style: none; border-color: cur=
+rentcolor; width: 324pt; border-collapse: collapse; border-spacing: 0px; bo=
+x-sizing: border-box;" cellspacing=3D"0" cellpadding=3D"0" border=3D"1">
+<tbody>
+<tr>
+<td style=3D"height: 24pt; border-width: 1pt; border-style: solid; border-c=
+olor: rgb(201, 211, 221); background-color: rgb(230, 242, 243); padding: 3p=
+t 5pt; width: 125pt;">
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 8.5pt; color: rgb(31, 58, 95); line-height: 115%;=
+"><b>Family doctor</b></span></p>
+</td>
+<td style=3D"height: 24pt; border-width: 1pt 1pt 1pt medium; border-style: =
+solid solid solid none; border-color: rgb(201, 211, 221) rgb(201, 211, 221)=
+ rgb(201, 211, 221) currentcolor; padding: 3pt 5pt; vertical-align: top; wi=
+dth: 199pt;">
+</td>
+</tr>
+<tr>
+<td style=3D"height: 24pt; border-width: medium 1pt 1pt; border-style: none=
+ solid solid; border-color: currentcolor rgb(201, 211, 221) rgb(201, 211, 2=
+21); background-color: rgb(230, 242, 243); padding: 3pt 5pt; width: 125pt;"=
+>
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 8.5pt; color: rgb(31, 58, 95); line-height: 115%;=
+"><b>Nearest hospital with emergency</b></span></p>
+</td>
+<td style=3D"height: 24pt; border-width: medium 1pt 1pt medium; border-styl=
+e: none solid solid none; border-color: currentcolor rgb(201, 211, 221) rgb=
+(201, 211, 221) currentcolor; padding: 3pt 5pt; vertical-align: top; width:=
+ 199pt;">
+</td>
+</tr>
+<tr>
+<td style=3D"height: 24pt; border-width: medium 1pt 1pt; border-style: none=
+ solid solid; border-color: currentcolor rgb(201, 211, 221) rgb(201, 211, 2=
+21); background-color: rgb(230, 242, 243); padding: 3pt 5pt; width: 125pt;"=
+>
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 8.5pt; color: rgb(31, 58, 95); line-height: 115%;=
+"><b>Our home address &amp; landmark</b></span></p>
+</td>
+<td style=3D"height: 24pt; border-width: medium 1pt 1pt medium; border-styl=
+e: none solid solid none; border-color: currentcolor rgb(201, 211, 221) rgb=
+(201, 211, 221) currentcolor; padding: 3pt 5pt; vertical-align: top; width:=
+ 199pt;">
+</td>
+</tr>
+<tr>
+<td style=3D"height: 24pt; border-width: medium 1pt 1pt; border-style: none=
+ solid solid; border-color: currentcolor rgb(201, 211, 221) rgb(201, 211, 2=
+21); background-color: rgb(230, 242, 243); padding: 3pt 5pt; width: 125pt;"=
+>
+<p style=3D"line-height: 1.38; margin: 0cm; font-family: Georgia, serif; fo=
+nt-size: 10pt;" class=3D"skipProofing">
+<span style=3D"font-size: 8.5pt; color: rgb(31, 58, 95); line-height: 115%;=
+"><b>Two family contacts</b></span></p>
+</td>
+<td style=3D"height: 24pt; border-width: medium 1pt 1pt medium; border-styl=
+e: none solid solid none; border-color: currentcolor rgb(201, 211, 221) rgb=
+(201, 211, 221) currentcolor; padding: 3pt 5pt; vertical-align: top; width:=
+ 199pt;">
+</td>
+</tr>
+</tbody>
+</table>
+<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
+s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+</body>
+</html>
+
+--_000_DB8PR09MB3211B8C7F0501EDBCE650D6EDE552DB8PR09MB3211eurp_--

@@ -1,0 +1,123 @@
+/* Scoped Health2App Premium UI V3.0 Tokens & Overrides (.v3-internal-page ONLY)
+ * Approved V3.0 Palette:
+ *   Deep Teal:    #08665E
+ *   Medical Navy: #163B45
+ *   Soft Mint:    #EAF6F2
+ *   Warm Gold:    #D5A65B
+ *   White:        #FFFFFF
+ * Strictly isolated from Landing Page (/) and global styles.
+ */
+
+.v3-internal-page {
+  --v3-teal: #08665E;
+  --v3-teal-dark: #054E48;
+  --v3-navy: #163B45;
+  --v3-mint: #EAF6F2;
+  --v3-mint-surface: #F4FAF8;
+  --v3-gold: #D5A65B;
+  --v3-gold-soft: #FBF4E7;
+  --v3-white: #FFFFFF;
+  --v3-border: #C4E2D8;
+
+  /* Override --landing-* tokens strictly inside .v3-internal-page */
+  --landing-primary: #08665E;
+  --landing-primary-dark: #054E48;
+  --landing-secondary: #EAF6F2;
+  --landing-accent: #D5A65B;
+  --landing-background: #EAF6F2;
+  --landing-card-background: #FFFFFF;
+  --landing-text: #163B45;
+  --landing-border: #C4E2D8;
+  --landing-badge-bg: #EAF6F2;
+  --landing-badge-text: #08665E;
+  --landing-cta-gradient: linear-gradient(135deg, #08665E 0%, #163B45 100%);
+  --landing-hero-gradient: linear-gradient(135deg, #EAF6F2 0%, #FFFFFF 55%, #EAF6F2 100%);
+  --landing-shadow-tint: rgba(8, 102, 94, 0.22);
+
+  background-color: var(--v3-mint);
+  color: var(--v3-navy);
+}
+
+.v3-internal-page .v3-heading {
+  color: var(--v3-navy);
+}
+
+.v3-internal-page .v3-gold-badge {
+  background-color: var(--v3-gold-soft);
+  color: var(--v3-navy);
+  border: 1px solid rgba(213, 166, 91, 0.55);
+}
+
+.v3-internal-page .v3-gold-accent {
+  color: var(--v3-gold);
+}
+
+.v3-internal-page .v3-card {
+  background-color: var(--v3-white);
+  border-color: var(--v3-border);
+  box-shadow: 0 6px 20px -8px rgba(22, 59, 69, 0.1);
+}
+
+/* Scoped V3 alignment for FloatingHealthChatbot inside .v3-internal-page */
+.v3-internal-page .landing-category-chat section#chat-assistant {
+  background: linear-gradient(180deg, #EAF6F2 0%, #FFFFFF 100%) !important;
+  border-color: #C4E2D8 !important;
+}
+
+.v3-internal-page .landing-category-chat section#chat-assistant h2 {
+  color: #163B45 !important;
+}
+
+.v3-internal-page .landing-category-chat section#chat-assistant .bg-\[\#0E281F\] {
+  background: linear-gradient(135deg, #163B45 0%, #08665E 100%) !important;
+}
+
+.v3-internal-page .landing-category-chat section#chat-assistant .bg-\[\#059669\] {
+  background: linear-gradient(135deg, #08665E 0%, #163B45 100%) !important;
+}
+
+.v3-internal-page .landing-category-chat section#chat-assistant .text-\[\#059669\] {
+  color: #08665E !important;
+}
+
+.v3-internal-page .landing-category-chat section#chat-assistant .bg-\[\#EBF5F0\],
+.v3-internal-page .landing-category-chat section#chat-assistant .bg-\[\#EDF5F1\] {
+  background-color: #EAF6F2 !important;
+  border-color: #C4E2D8 !important;
+  color: #08665E !important;
+}
+
+.v3-internal-page .landing-category-chat section#chat-assistant .text-emerald-200,
+.v3-internal-page .landing-category-chat section#chat-assistant .text-emerald-200\/80 {
+  color: #EAF6F2 !important;
+}
+
+.v3-internal-page .landing-category-chat section#chat-assistant .bg-\[\#D81B60\] {
+  background-color: #D5A65B !important;
+}
+
+/* Scoped V3 alignment for CategoryMicroApp widgets inside .v3-internal-page */
+.v3-internal-page .landing-microapp-scope .text-\[\#059669\] {
+  color: #08665E !important;
+}
+
+.v3-internal-page .landing-microapp-scope .bg-\[\#059669\] {
+  background: linear-gradient(135deg, #08665E 0%, #163B45 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.v3-internal-page .landing-microapp-scope .bg-\[\#F2F8F5\],
+.v3-internal-page .landing-microapp-scope .bg-\[\#F4F9F6\],
+.v3-internal-page .landing-microapp-scope .bg-\[\#EBF5F0\] {
+  background-color: #EAF6F2 !important;
+}
+
+.v3-internal-page .landing-microapp-scope .border-emerald-200,
+.v3-internal-page .landing-microapp-scope .border-emerald-200\/80,
+.v3-internal-page .landing-microapp-scope .border-emerald-100 {
+  border-color: #C4E2D8 !important;
+}
+
+.v3-internal-page .landing-microapp-scope .accent-\[\#059669\] {
+  accent-color: #08665E !important;
+}
