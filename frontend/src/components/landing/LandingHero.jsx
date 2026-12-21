@@ -134,6 +134,11 @@ export default function LandingHero({
         <p className="mt-3 sm:mt-4 text-[15px] sm:text-[19px] text-slate-700 font-medium leading-snug max-w-2xl mx-auto">
           {copy.heroSubtitle}
         </p>
+        {copy.heroTagline && (
+          <p className="mt-1.5 text-[13px] sm:text-[15px] font-bold landing-primary-text max-w-2xl mx-auto">
+            {copy.heroTagline}
+          </p>
+        )}
 
         <form
           onSubmit={handleSubmit}

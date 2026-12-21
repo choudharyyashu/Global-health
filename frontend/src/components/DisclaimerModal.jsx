@@ -92,24 +92,35 @@ const DISCLAIMER_LOCALIZATIONS = {
   }
 };
 
+const DISCLAIMER_CHECKS = [
+  'I understand Health2App™ provides general health education and informational content only.',
+  'I understand it does not replace professional medical advice, diagnosis, or treatment.',
+  'I understand I should not delay emergency medical care while using this platform.',
+  'I understand important medical decisions must be discussed with a qualified doctor.',
+  'I agree to the Terms of Use and acknowledge the Privacy Policy.',
+];
+
 export default function DisclaimerModal({ isOpen, onClose }) {
   const { currentLang: globalLang, supportedLanguages } = useLanguage();
 
   // Local state strictly scoped to this modal:
   // Switching language here translates ONLY this modal's content, leaving outer landing page intact
   const [modalLang, setModalLang] = useState(() => globalLang || 'EN');
+  const [checks, setChecks] = useState(() => DISCLAIMER_CHECKS.map(() => false));
 
   // Synchronize initial modal language when modal is newly opened
   useEffect(() => {
     if (isOpen) {
       setModalLang(globalLang || 'EN');
+      setChecks(DISCLAIMER_CHECKS.map(() => false));
     }
   }, [isOpen, globalLang]);
 
   if (!isOpen) return null;
 
+  const allChecked = checks.every(Boolean);
   const currentStrings = DISCLAIMER_LOCALIZATIONS[modalLang] || DISCLAIMER_LOCALIZATIONS.EN;
-  const isRtl = modalLang === 'AR';
+  const isRtl = false;
 
   const handleAcknowledge = () => {
     try {
@@ -236,6 +247,34 @@ export default function DisclaimerModal({ isOpen, onClose }) {
               {currentStrings.dialBtn}
             </a>
           </div>
+
+          {/* 5 Acknowledgement Checkboxes */}
+          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+            {DISCLAIMER_CHECKS.map((label, idx) => (
+              <label key={idx} className="flex items-start gap-2.5 rounded-xl border border-slate-200 dark:border-slate-700 p-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <input
+                  type="checkbox"
+                  checked={checks[idx]}
+                  onChange={(e) => {
+                    const next = [...checks];
+                    next[idx] = e.target.checked;
+                    setChecks(next);
+                  }}
+                  className="mt-0.5 w-4 h-4 shrink-0"
+                  style={{ accentColor: 'var(--landing-primary, #164E3B)' }}
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
+              <a href="/terms" target="_blank" rel="noopener" className="font-bold underline" style={{ color: 'var(--landing-primary, #164E3B)' }}>
+                Read Terms of Use
+              </a>
+              <a href="/privacy" target="_blank" rel="noopener" className="font-bold underline" style={{ color: 'var(--landing-primary, #164E3B)' }}>
+                Privacy Policy
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Footer Actions */}
@@ -247,9 +286,10 @@ export default function DisclaimerModal({ isOpen, onClose }) {
 
           <button
             type="button"
+            disabled={!allChecked}
             onClick={handleAcknowledge}
-            className="w-full xs:w-auto px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl active:scale-95 text-white text-xs font-bold transition-all shadow-md hover:shadow-lg hover:brightness-105 flex items-center justify-center gap-2 cursor-pointer"
-            style={{ background: 'var(--landing-cta-gradient, linear-gradient(135deg, #C81542 0%, #9E0E32 100%))' }}
+            className="w-full xs:w-auto px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl active:scale-95 text-white text-xs font-bold transition-all shadow-md hover:shadow-lg hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+            style={{ background: 'var(--landing-cta-gradient, linear-gradient(135deg, #164E3B 0%, #0F3D2E 100%))' }}
           >
             <CheckCircle className="w-4 h-4" />
             <span>{currentStrings.ackBtn}</span>

@@ -19,6 +19,7 @@ import {
   User,
 } from 'lucide-react';
 import LandingFooter from './LandingFooter';
+import FiveStrengths from '../common/FiveStrengths';
 import { useLanguage } from '../../context/LanguageContext';
 import { getLandingCopy } from '../../i18n/landingTranslations';
 
@@ -172,6 +173,9 @@ export default function LandingLowerSections({
             </div>
           </div>
         </div>
+
+        {/* ================= FIVE STRENGTHS ================= */}
+        <FiveStrengths className="rounded-2xl border border-emerald-900/10" />
 
         {/* ================= BOTTOM TRUST INDICATOR BAR ================= */}
         <div

@@ -95,6 +95,7 @@ export default function FloatingHealthChatbot({
     document.querySelector('[data-chat-input]')?.focus({ preventScroll: true });
   }, [isMaximized, isMobileViewport]);
   const [inputMessage, setInputMessage] = useState('');
+  const [audienceMode, setAudienceMode] = useState('patient');
   const [isTyping, setIsTyping] = useState(false);
   const [attachedFile, setAttachedFile] = useState(null);
   const [isListening, setIsListening] = useState(false);
@@ -925,6 +926,8 @@ export default function FloatingHealthChatbot({
     <div className="px-4 py-2 bg-white border-t border-slate-100 flex gap-1.5 shrink-0 overflow-x-auto no-scrollbar [&>button]:shrink-0 sm:flex-wrap">
       {[
         { label: tx("Understand a symptom"), onClick: () => startTyping(`${tx('What are common causes of')} `) },
+        { label: tx("Verify Internet Health Claim"), onClick: () => startTyping('Fact-check this health claim I saw online: ') },
+        { label: tx("Explain My Doctor's Advice"), onClick: () => startTyping("Please explain my doctor's advice in simple words: ") },
         { label: tx("Understand a report"), onClick: () => withConsent(() => setShowUploadMenu(true)) },
         { label: tx("Explain a medical term"), onClick: () => startTyping(`${tx('Please explain this medical term in simple language:')} `) },
         { label: tx("General health topic"), onClick: () => startTyping(`${tx('Please explain this health topic:')} `) },
@@ -963,6 +966,34 @@ export default function FloatingHealthChatbot({
       className={`p-2 sm:p-2.5 border-t shrink-0 ${isDarkBoard ? 'bg-white/90 backdrop-blur-md' : 'bg-white'}`}
       style={{ borderColor: 'var(--landing-border, #F5C4D0)' }}
     >
+      {/* Audience Mode Toggle: Patient vs Healthcare Professional */}
+      <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px]">
+        <span className="text-slate-500 font-medium truncate">
+          {audienceMode === 'professional' ? 'Healthcare Professional educational view' : 'Simple patient-friendly explanation'}
+        </span>
+        <div className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setAudienceMode('patient')}
+            className={`px-2.5 py-0.5 rounded-full font-bold transition-colors cursor-pointer ${
+              audienceMode === 'patient' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+            }`}
+            style={audienceMode === 'patient' ? { background: 'var(--landing-cta-gradient)' } : undefined}
+          >
+            Patient
+          </button>
+          <button
+            type="button"
+            onClick={() => setAudienceMode('professional')}
+            className={`px-2.5 py-0.5 rounded-full font-bold transition-colors cursor-pointer ${
+              audienceMode === 'professional' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+            }`}
+            style={audienceMode === 'professional' ? { background: 'var(--landing-cta-gradient)' } : undefined}
+          >
+            Healthcare Professional
+          </button>
+        </div>
+      </div>
       {/* Hidden File Input for images and document files */}
       <input
         type="file"

@@ -4,8 +4,29 @@
  * Bump CONSENT_VERSION whenever the notice text changes so users are asked again.
  */
 const KEY = 'health2app_ai_consent';
+const HISTORY_KEY = 'health2app_consent_history';
 export const CONSENT_VERSION = '1';
 export const CONSENT_EVENT = 'health2app:consent-changed';
+
+function appendConsentHistory(entry) {
+  try {
+    const prev = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    const list = Array.isArray(prev) ? prev : [];
+    const next = [{ ...entry, at: entry.at || new Date().toISOString() }, ...list].slice(0, 20);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getConsentHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 const notify = () => {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(CONSENT_EVENT));
@@ -55,6 +76,7 @@ export function saveConsent({ adult, processing, marketing }) {
   };
   try {
     localStorage.setItem(KEY, JSON.stringify(record));
+    appendConsentHistory({ action: 'given', ...record });
   } catch {
     // Storage blocked: consent cannot be recorded, so AI stays locked.
   }
@@ -63,8 +85,18 @@ export function saveConsent({ adult, processing, marketing }) {
 }
 
 export function withdrawConsent() {
+  const prev = getConsent();
   try {
     localStorage.removeItem(KEY);
+    if (prev) {
+      appendConsentHistory({
+        action: 'withdrawn',
+        version: CONSENT_VERSION,
+        adult: Boolean(prev.adult),
+        processing: false,
+        marketing: false,
+      });
+    }
   } catch {
     // ignore
   }

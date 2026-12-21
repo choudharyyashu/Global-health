@@ -14,7 +14,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { COMPANY_INFO } from '../config/company';
-import { CONSENT_EVENT, hasAiConsent, withdrawConsent } from '../utils/consent';
+import { CONSENT_EVENT, getConsentHistory, hasAiConsent, withdrawConsent } from '../utils/consent';
 import { deleteDeviceData, downloadDeviceData, listDeviceData } from '../utils/deviceData';
 import { PRIVACY_CENTRE_COPY } from '../i18n/privacyCentreCopy';
 
@@ -36,6 +36,7 @@ export default function PrivacyCentre({ onNavigate }) {
   const [open, setOpen] = useState('collect');
   const [data, setData] = useState(listDeviceData);
   const [consented, setConsented] = useState(hasAiConsent);
+  const [history, setHistory] = useState(getConsentHistory);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [status, setStatus] = useState('');
 
@@ -43,6 +44,7 @@ export default function PrivacyCentre({ onNavigate }) {
     const refresh = () => {
       setConsented(hasAiConsent());
       setData(listDeviceData());
+      setHistory(getConsentHistory());
     };
     window.addEventListener(CONSENT_EVENT, refresh);
     window.addEventListener('storage', refresh);
@@ -144,6 +146,27 @@ export default function PrivacyCentre({ onNavigate }) {
         >
           {c.withdraw}
         </button>
+        <div className="pt-2 border-t border-slate-200 space-y-2">
+          <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            On-Device Consent History
+          </h3>
+          {history.length ? (
+            <ul className="space-y-1.5 text-xs text-slate-700">
+              {history.map((entry, idx) => (
+                <li key={`${entry.at}-${idx}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+                  <span className="font-semibold capitalize">
+                    {entry.action} (v{entry.version || '1'}){entry.marketing ? ' • Marketing opt-in' : ''}
+                  </span>
+                  <span className="text-slate-500">
+                    {entry.at ? new Date(entry.at).toLocaleString() : ''}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-xs text-slate-500">No consent events recorded on this device yet.</p>
+          )}
+        </div>
       </>
     )],
     ['nominate', UserPlus, c.nominate, <><p>{c.nominateBody}</p>{emailButton(COMPANY_INFO.dpoEmail, 'Nominate a person')}</>],
