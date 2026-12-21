@@ -37,6 +37,17 @@ export default function LandingLibraryModal({
     };
   }, [isOpen, categoriesOverride]);
 
+  const filteredCards = useMemo(() => {
+    const q = libraryQuery.trim().toLowerCase();
+    if (!q) return HEALTH_CARDS_250;
+    return HEALTH_CARDS_250.filter((card) =>
+      card.title.toLowerCase().includes(q) ||
+      card.id.toLowerCase().includes(q) ||
+      card.patientQuestion.toLowerCase().includes(q) ||
+      card.quickAnswer.toLowerCase().includes(q)
+    );
+  }, [libraryQuery]);
+
   if (!isOpen) return null;
 
   const clientCategories = getClientCategories(t);
@@ -73,17 +84,6 @@ export default function LandingLibraryModal({
       (cat.desc || cat.description || '').toLowerCase().includes(q)
     );
   });
-
-  const filteredCards = useMemo(() => {
-    const q = libraryQuery.trim().toLowerCase();
-    if (!q) return HEALTH_CARDS_250;
-    return HEALTH_CARDS_250.filter((card) =>
-      card.title.toLowerCase().includes(q) ||
-      card.id.toLowerCase().includes(q) ||
-      card.patientQuestion.toLowerCase().includes(q) ||
-      card.quickAnswer.toLowerCase().includes(q)
-    );
-  }, [libraryQuery]);
 
   return (
     <div
